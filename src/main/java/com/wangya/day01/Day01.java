@@ -1,12 +1,7 @@
 package com.wangya.day01;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Day 1：Java 集合摸底与补强
@@ -27,7 +22,11 @@ public class Day01 {
      */
     public static Map<String, Integer> wordFrequency(String[] words) {
         // TODO 1: 先用 HashMap 计数，再按 value 降序排好放进 LinkedHashMap 返回
-        return new LinkedHashMap<>();
+        HashMap<String, Integer> frequency = new HashMap<String, Integer>();
+        for (String word : words) {
+            frequency.put(word, frequency.getOrDefault(word, 0) + 1);
+        }
+        return new LinkedHashMap<>(frequency);
     }
 
     /**
@@ -36,8 +35,10 @@ public class Day01 {
      * 提示：想想哪个 Set 既能去重又能保序。
      */
     public static List<Integer> dedupeKeepOrder(List<Integer> list) {
+        LinkedHashSet<Integer> linkedList = new LinkedHashSet<>(list);
+
         // TODO 2: 用集合实现
-        return new ArrayList<>();
+        return new ArrayList<>(linkedList);
     }
 
     /**
@@ -46,7 +47,8 @@ public class Day01 {
      */
     public static List<Integer> dedupeKeepOrderByStream(List<Integer> list) {
         // TODO 3: 用 Stream 实现（提示：distinct 是保序的）
-        return new ArrayList<>();
+        List<Integer> collect = list.stream().distinct().toList();
+        return new ArrayList<>(collect);
     }
 
     /**
@@ -63,6 +65,20 @@ public class Day01 {
         }
 
         // TODO 4: 重写 equals 和 hashCode，只用 id 判断
+
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            User user = (User) o;
+            return id == user.id;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(id);
+        }
 
         @Override
         public String toString() {
